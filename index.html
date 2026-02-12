@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denis Nikonov — Developer</title>
+    <meta name="description"
+        content="Denis Nikonov — Flutter & Frontend Developer specializing in Nuxt, Vue.js, Dart, TypeScript, and Firebase.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://nikonov.im/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nikonov.im/">
+    <meta property="og:title" content="Denis Nikonov — Flutter & Frontend Developer">
+    <meta property="og:description"
+        content="Flutter & Frontend Developer specializing in Nuxt, Vue.js, Dart, TypeScript, and Firebase.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Denis Nikonov">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Denis Nikonov — Flutter & Frontend Developer">
+    <meta name="twitter:description"
+        content="Flutter & Frontend Developer specializing in Nuxt, Vue.js, Dart, TypeScript, and Firebase.">
+    <meta name="author" content="Denis Nikonov">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: oklch(0.13 0 0);
+            --fg: oklch(0.93 0.008 80);
+            --dim: oklch(0.44 0.008 65);
+            --accent: oklch(0.92 0.23 131);
+            --serif: 'Instrument Serif', Georgia, serif;
+            --mono: 'DM Mono', 'SF Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: var(--mono);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Subtle grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-size: 256px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .name {
+            font-family: var(--serif);
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.15em;
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .name em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .role {
+            font-family: var(--mono);
+            font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin-bottom: 3rem;
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+        }
+
+        .typing-wrapper {
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2.5rem;
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+        }
+
+        .typing-text {
+            font-family: var(--mono);
+            font-size: clamp(0.85rem, 2vw, 1.1rem);
+            font-weight: 300;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: var(--accent);
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blink 1s step-end infinite;
+        }
+
+        .links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        .links a {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--dim);
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            position: relative;
+            transition: color 0.3s ease;
+            padding: 0.3em 0;
+        }
+
+        .links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .links a:hover {
+            color: var(--fg);
+        }
+
+        .links a:hover::after,
+        .links a:focus-visible::after {
+            width: 100%;
+        }
+
+        .links a:focus-visible {
+            color: var(--fg);
+            outline: none;
+        }
+
+        .corner {
+            position: fixed;
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            font-weight: 300;
+            color: var(--dim);
+            letter-spacing: 0.05em;
+            opacity: 0;
+            animation: fadeIn 0.6s ease 0.8s forwards;
+        }
+
+        .corner--tl {
+            top: 2rem;
+            left: 2rem;
+        }
+
+        .corner--br {
+            bottom: 2rem;
+            right: 2rem;
+        }
+
+        .dot {
+            position: fixed;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0;
+            animation: fadeIn 1s ease 1s forwards;
+        }
+
+        .dot--1 {
+            width: 6px;
+            height: 6px;
+            top: 50%;
+            right: 12%;
+            animation: float 6s ease-in-out infinite, fadeIn 1s ease 1s forwards;
+        }
+
+        .dot--2 {
+            width: 4px;
+            height: 4px;
+            top: 25%;
+            left: 8%;
+            animation: float2 8s ease-in-out infinite, fadeIn 1s ease 1.3s forwards;
+        }
+
+        .dot--3 {
+            width: 3px;
+            height: 3px;
+            bottom: 20%;
+            left: 18%;
+            animation: float3 7s ease-in-out infinite, fadeIn 1s ease 1.6s forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            33% {
+                transform: translate(-8px, -15px);
+            }
+
+            66% {
+                transform: translate(5px, 10px);
+            }
+        }
+
+        @keyframes float2 {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            40% {
+                transform: translate(10px, -12px);
+            }
+
+            70% {
+                transform: translate(-6px, 8px);
+            }
+        }
+
+        @keyframes float3 {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            30% {
+                transform: translate(-8px, 10px);
+            }
+
+            60% {
+                transform: translate(12px, -6px);
+            }
+        }
+
+        /* Cursor blink on name */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 0.75em;
+            background: var(--accent);
+            margin-left: 4px;
+            vertical-align: baseline;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .links {
+                gap: 1.5rem;
+            }
+
+            .corner {
+                display: none;
+            }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Denis Nikonov",
+        "url": "https://nikonov.im",
+        "jobTitle": "Flutter & Frontend Developer",
+        "email": "hQsp12@gmail.com",
+        "sameAs": [
+            "https://github.com/DenisNikonov",
+            "https://t.me/denikonov",
+            "https://www.linkedin.com/in/denis-nikonov/"
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+    <div class="corner corner--tl">nikonov.im</div>
+    <div class="corner corner--br">© <span id="year"></span></div>
+    <div class="dot dot--1"></div>
+    <div class="dot dot--2"></div>
+    <div class="dot dot--3"></div>
+
+    <div class="container">
+        <h1 class="name">Den<em>i</em>s N<em>i</em>konov<span class="cursor"></span></h1>
+        <p class="role">Flutter · Frontend Developer</p>
+        <div class="typing-wrapper" aria-live="polite" aria-label="Skills">
+            <span class="typing-text"></span><span class="typing-cursor"></span>
+        </div>
+        <nav class="links" aria-label="Social links">
+            <a href="https://github.com/DenisNikonov" target="_blank" rel="noopener">github</a>
+            <a href="https://t.me/denikonov" target="_blank" rel="noopener">telegram</a>
+            <a href="https://www.linkedin.com/in/denis-nikonov/" target="_blank" rel="noopener">linkedin</a>
+            <a href="mailto:hQsp12@gmail.com">mail</a>
+        </nav>
+    </div>
+
+    <script>
+        (function () {
+            const skills = [
+                'Flutter', 'Vue.js', 'Nuxt', 'TypeScript', 'Dart',
+                'BLoC', 'Tailwind CSS', 'HTML/CSS',
+                'Firebase', 'PostgreSQL', 'REST API', 'GraphQL',
+                'Hono', 'Bun', 'Node.js', 'Docker',
+                'Hive', 'CI/CD', 'Figma',
+            ];
+            const el = document.querySelector('.typing-text');
+            const TYPING_SPEED = 100;
+            const DELETING_SPEED = 60;
+            const PAUSE_AFTER_TYPE = 2000;
+            const PAUSE_AFTER_DELETE = 500;
+
+            let skillIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const current = skills[skillIndex];
+
+                if (!isDeleting) {
+                    charIndex++;
+                    el.textContent = current.substring(0, charIndex);
+
+                    if (charIndex === current.length) {
+                        isDeleting = true;
+                        setTimeout(type, PAUSE_AFTER_TYPE);
+                        return;
+                    }
+                    setTimeout(type, TYPING_SPEED);
+                } else {
+                    charIndex--;
+                    el.textContent = current.substring(0, charIndex);
+
+                    if (charIndex === 0) {
+                        isDeleting = false;
+                        skillIndex = (skillIndex + 1) % skills.length;
+                        setTimeout(type, PAUSE_AFTER_DELETE);
+                        return;
+                    }
+                    setTimeout(type, DELETING_SPEED);
+                }
+            }
+
+            setTimeout(type, 1500);
+        })();
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+
+</html>
